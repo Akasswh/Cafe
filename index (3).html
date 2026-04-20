@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Umber & Bloom – A premium artisan café. Specialty coffee, handcrafted desserts, and a warm ambiance in the heart of the city."/>
+  <title>Umber & Bloom — Artisan Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet"/>
+  <style>
+    /* ═══════════════════════════════════════════════════
+       TOKENS
+    ═══════════════════════════════════════════════════ */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --esp:#1A0E08; --mah:#3B1A0E; --car:#B97340; --gld:#D4A05A;
+      --crm:#F6EDD8; --ivo:#FBF8F2; --sge:#8A9A7A; --chr:#2D2520; --mut:#7A6A60;
+      --brd:rgba(185,115,64,.18);
+      --fd:'Cormorant Garamond',Georgia,serif;
+      --fb:'Jost',sans-serif;
+      --fa:'Libre Baskerville',serif;
+      --nav:72px; --sp:clamp(64px,9vw,120px); --cw:1220px; --r:4px;
+      --eoe:cubic-bezier(.19,1,.22,1); --eio:cubic-bezier(.76,0,.24,1);
+    }
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:var(--fb);background:var(--ivo);color:var(--chr);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    ul,ol{list-style:none}
+    button,input,textarea,select{font-family:inherit}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--crm)}
+    ::-webkit-scrollbar-thumb{background:var(--car);border-radius:99px}
+
+    /* ═══════════════════════════════════════════════════
+       GRAIN OVERLAY (premium texture on every section)
+    ═══════════════════════════════════════════════════ */
+    .grain::after{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:10;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-size:200px 200px;
+      opacity:.028;
+      mix-blend-mode:overlay;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       UTILITIES
+    ═══════════════════════════════════════════════════ */
+    .container{width:min(100%,var(--cw));margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+    .section{padding-block:var(--sp)}
+    .eyebrow{font-family:var(--fb);font-size:.72rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--car);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+    .eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--car);flex-shrink:0}
+    .dh{font-family:var(--fd);font-weight:300;line-height:1.06;letter-spacing:-.01em;color:var(--esp)}
+    .dh em{font-style:italic;color:var(--car)}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border-radius:var(--r);cursor:pointer;transition:all .35s var(--eoe);border:none;position:relative;overflow:hidden}
+    .btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:opacity .3s}
+    .btn:hover::after{opacity:1}
+    .btn-dark{background:var(--esp);color:var(--crm)}
+    .btn-dark:hover{background:var(--mah);transform:translateY(-2px);box-shadow:0 14px 44px rgba(26,14,8,.35)}
+    .btn-ol{background:transparent;color:var(--esp);border:1.5px solid var(--esp)}
+    .btn-ol:hover{background:var(--esp);color:var(--crm);transform:translateY(-2px)}
+    .btn-gld{background:var(--gld);color:var(--esp)}
+    .btn-gld:hover{background:var(--car);color:var(--crm);transform:translateY(-2px);box-shadow:0 14px 44px rgba(212,160,90,.4)}
+    .ai{width:18px;height:18px;transition:transform .3s var(--eoe)}
+    .btn:hover .ai{transform:translateX(4px)}
+
+    /* Reveal */
+    .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--eoe),transform .9s var(--eoe)}
+    .rv.in{opacity:1;transform:none}
+    .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+    /* Animations */
+    @keyframes fiu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @keyframes fid{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+    @keyframes fi{from{opacity:0}to{opacity:1}}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes mkq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes sl{0%{height:0;opacity:1}100%{height:48px;opacity:0}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* ═══════════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════════ */
+    #nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav);transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+    #nav.sc{background:rgba(251,248,242,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--brd),0 8px 32px rgba(26,14,8,.07)}
+    .ni{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .nl{display:flex;flex-direction:column;line-height:1}
+    .nl .lm{font-family:var(--fd);font-size:1.55rem;font-weight:500;color:var(--esp);letter-spacing:.02em}
+    .nl .ls{font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;color:var(--car);margin-top:2px}
+    .nls{display:flex;gap:36px;align-items:center}
+    .nls a{font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--chr);position:relative;transition:color .25s}
+    .nls a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--car);transition:width .35s var(--eoe)}
+    .nls a:hover{color:var(--car)}.nls a:hover::after{width:100%}
+    .nls a.ac{color:var(--car)}.nls a.ac::after{width:100%}
+    .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+    .hbg span{display:block;width:26px;height:1.5px;background:var(--esp);transition:all .35s var(--eio)}
+    .hbg.op span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .hbg.op span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hbg.op span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+    .mm{position:fixed;inset:0;background:var(--ivo);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;opacity:0;pointer-events:none;transform:translateY(-20px);transition:opacity .4s,transform .4s var(--eoe)}
+    .mm.op{opacity:1;pointer-events:all;transform:none}
+    .mm a{font-family:var(--fd);font-size:clamp(2rem,6vw,3rem);font-weight:300;color:var(--esp);transition:color .2s}
+    .mm a:hover{color:var(--car);font-style:italic}
+
+    /* ═══════════════════════════════════════════════════
+       HERO  – split layout, immersive full-bleed right
+    ═══════════════════════════════════════════════════ */
+    #hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:var(--esp)}
+    .hl{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav)+56px) clamp(32px,6vw,96px) 72px;position:relative;z-index:2}
+    /* subtle dark grain on hero left */
+    .hl::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E") repeat;opacity:.04;pointer-events:none;z-index:0}
+    .hbdg{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(212,160,90,.4);padding:8px 20px;border-radius:99px;margin-bottom:36px;width:fit-content;animation:fid .8s var(--eoe) .2s both;position:relative;z-index:1}
+    .hbdg span{font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gld)}
+    .bdot{width:7px;height:7px;background:var(--gld);border-radius:50%;animation:pulse 2s infinite}
+    .hh1{font-family:var(--fd);font-size:clamp(3.2rem,5.5vw,6rem);font-weight:300;line-height:1.04;color:var(--crm);letter-spacing:-.02em;margin-bottom:28px;animation:fiu .9s var(--eoe) .35s both;position:relative;z-index:1}
+    .hh1 em{font-style:italic;color:var(--gld)}
+    .hh1 .la{display:flex;align-items:center;gap:16px}
+    .hh1 .la::before{content:'';width:48px;height:1px;background:var(--gld);flex-shrink:0}
+    .hsu{font-size:.97rem;font-weight:300;color:rgba(246,237,216,.62);max-width:420px;line-height:1.8;margin-bottom:44px;animation:fiu .9s var(--eoe) .5s both;position:relative;z-index:1}
+    .hcr{display:flex;gap:14px;flex-wrap:wrap;animation:fiu .9s var(--eoe) .65s both;position:relative;z-index:1}
+    .hst{display:flex;gap:40px;margin-top:60px;padding-top:36px;border-top:1px solid rgba(246,237,216,.1);animation:fiu .9s var(--eoe) .8s both;position:relative;z-index:1}
+    .hsn{font-family:var(--fd);font-size:2.2rem;font-weight:300;color:var(--gld);line-height:1}
+    .hsl{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,237,216,.42);margin-top:5px}
+
+    /* Right panel */
+    .hr{position:relative;overflow:hidden}
+    .hr::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,var(--esp) 0%,rgba(26,14,8,.3) 45%,transparent 100%);z-index:1;pointer-events:none}
+    .hr img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.15);transform:scale(1.05);animation:heroImg 1.5s var(--eoe) .1s both}
+    @keyframes heroImg{from{transform:scale(1.14)}to{transform:scale(1.05)}}
+
+    /* Stack of floating mini-cards */
+    .hfc{position:absolute;bottom:56px;left:-28px;z-index:3;background:var(--crm);padding:18px 22px;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.4);display:flex;align-items:center;gap:14px;min-width:215px;animation:fiu .9s var(--eoe) 1.1s both}
+    .hfc2{bottom:auto;top:80px;right:20px;left:auto;animation:fiu .9s var(--eoe) 1.3s both;min-width:170px;background:var(--esp);border:1px solid rgba(212,160,90,.25)}
+    .hfi{width:42px;height:42px;background:var(--esp);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .hfc2 .hfi{background:rgba(212,160,90,.18)}
+    .hfn{font-family:var(--fd);font-size:1.45rem;font-weight:500;color:var(--esp);line-height:1}
+    .hfc2 .hfn{color:var(--gld)}
+    .hflab{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:3px}
+    .hfc2 .hflab{color:rgba(246,237,216,.45)}
+
+    /* Hero coffee steam SVG decoration */
+    .steam{position:absolute;bottom:0;right:0;z-index:2;width:180px;height:180px;opacity:.12;pointer-events:none}
+
+    /* Scroll hint */
+    .sc-h{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;animation:fi 1s var(--eoe) 1.6s both}
+    .sc-h span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,237,216,.45)}
+    .sc-l{width:1px;height:48px;position:relative;overflow:hidden;background:rgba(246,237,216,.1)}
+    .sc-l::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(246,237,216,.55);animation:sl 1.8s ease-in-out infinite}
+
+    /* ═══════════════════════════════════════════════════
+       MARQUEE
+    ═══════════════════════════════════════════════════ */
+    .mqs{background:var(--car);overflow:hidden;padding-block:13px}
+    .mqt{display:flex;gap:0;animation:mkq 28s linear infinite;white-space:nowrap}
+    .mqt span{font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--crm);padding-inline:26px}
+    .mqt .dt{color:rgba(246,237,216,.5);letter-spacing:0;padding:0}
+
+    /* ═══════════════════════════════════════════════════
+       FEATURED  – taller image cards, vivid overlays
+    ═══════════════════════════════════════════════════ */
+    #feat{background:var(--ivo)}
+    .fh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+    .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .fc{background:var(--crm);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .45s var(--eoe),box-shadow .45s var(--eoe);position:relative}
+    .fc:hover{transform:translateY(-12px);box-shadow:0 32px 90px rgba(26,14,8,.16)}
+    .fci{height:310px;overflow:hidden;position:relative}
+    .fci img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--eoe),filter .5s;filter:brightness(.9) saturate(1.1)}
+    .fc:hover .fci img{transform:scale(1.08);filter:brightness(1) saturate(1.2)}
+    /* color gradient overlay on card image */
+    .fci::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,14,8,.5) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+    .fc:hover .fci::after{opacity:1}
+    .fct{position:absolute;top:16px;right:16px;background:var(--esp);color:var(--gld);font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:99px;z-index:2}
+    .fcb{padding:26px 28px 30px}
+    .fcn{font-family:var(--fd);font-size:1.6rem;font-weight:400;color:var(--esp);margin-bottom:8px;letter-spacing:-.01em}
+    .fcd{font-size:.85rem;font-weight:300;color:var(--mut);line-height:1.65;margin-bottom:20px}
+    .fcf{display:flex;justify-content:space-between;align-items:center}
+    .fcp{font-family:var(--fd);font-size:1.5rem;font-weight:400;color:var(--car)}
+    .fco{font-size:.63rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--esp);padding:9px 20px;border:1px solid var(--esp);border-radius:var(--r);transition:all .3s;background:none;cursor:pointer}
+    .fc:hover .fco{background:var(--esp);color:var(--crm)}
+
+    /* ═══════════════════════════════════════════════════
+       SPECIALS BANNER  – full-bleed immersive strip
+    ═══════════════════════════════════════════════════ */
+    #spec{position:relative;overflow:hidden;height:520px;display:flex;align-items:center}
+    #spec .sbg{position:absolute;inset:0}
+    #spec .sbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.2)}
+    #spec .sbg::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(26,14,8,.85) 35%,rgba(26,14,8,.2) 100%)}
+    #spec .sc-inner{position:relative;z-index:2;max-width:580px}
+    #spec .sc-inner .eyebrow{color:var(--gld)}
+    #spec .sc-inner .eyebrow::before{background:var(--gld)}
+    .spec-h{font-family:var(--fd);font-size:clamp(2.4rem,4.5vw,4rem);font-weight:300;color:var(--crm);line-height:1.06;letter-spacing:-.02em;margin-bottom:18px}
+    .spec-h em{font-style:italic;color:var(--gld)}
+    .spec-p{font-size:.95rem;font-weight:300;color:rgba(246,237,216,.62);line-height:1.8;margin-bottom:36px;max-width:440px}
+    /* floating dish images */
+    .spec-dishes{position:absolute;right:80px;top:50%;transform:translateY(-50%);display:flex;gap:20px;z-index:2}
+    .sd{width:160px;height:200px;border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5);flex-shrink:0}
+    .sd:nth-child(2){margin-top:36px}
+    .sd:nth-child(3){margin-top:-20px}
+    .sd img{width:100%;height:100%;object-fit:cover;filter:brightness(.95) saturate(1.1)}
+
+    /* ═══════════════════════════════════════════════════
+       ABOUT  – refined two-column
+    ═══════════════════════════════════════════════════ */
+    #ab{background:var(--crm)}
+    .ag{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .ai-wrap{position:relative;height:620px}
+    .ai-main{width:68%;height:78%;object-fit:cover;border-radius:14px;position:absolute;top:0;left:0;box-shadow:0 28px 90px rgba(26,14,8,.2)}
+    .ai-sec{width:50%;height:52%;object-fit:cover;border-radius:14px;position:absolute;bottom:0;right:0;border:6px solid var(--crm);box-shadow:0 18px 64px rgba(26,14,8,.18)}
+    .ai-third{width:38%;height:36%;object-fit:cover;border-radius:12px;position:absolute;bottom:20%;left:50%;transform:translateX(-50%);border:5px solid var(--crm);box-shadow:0 12px 48px rgba(26,14,8,.2);z-index:2}
+    .ai-badge{position:absolute;top:calc(78% - 48px);left:68%;transform:translateX(-50%);background:var(--esp);width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--crm);box-shadow:0 8px 32px rgba(0,0,0,.3);z-index:3}
+    .ai-badge span:first-child{font-family:var(--fd);font-size:2rem;font-weight:400;color:var(--gld);line-height:1}
+    .ai-badge span:last-child{font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,237,216,.55)}
+    .ac2{padding-right:16px}
+    .ah{font-size:clamp(2.2rem,3.5vw,3.2rem);margin-bottom:24px}
+    .ap{font-size:.93rem;font-weight:300;color:var(--mut);line-height:1.88;margin-bottom:16px}
+    .aq{font-family:var(--fa);font-style:italic;font-size:1.1rem;color:var(--car);padding-left:20px;border-left:2px solid var(--gld);line-height:1.7;margin:24px 0 32px}
+    .afs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px}
+    .afi{display:flex;align-items:flex-start;gap:12px}
+    .afic{width:38px;height:38px;background:rgba(185,115,64,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .afil{font-size:.78rem;font-weight:500;color:var(--esp);line-height:1.4;padding-top:3px}
+    .afis{font-size:.71rem;color:var(--mut);margin-top:3px}
+
+    /* ═══════════════════════════════════════════════════
+       MENU  – cards with thumbnail images
+    ═══════════════════════════════════════════════════ */
+    #menu{background:var(--esp);position:relative;overflow:hidden}
+    #menu::before{content:'';position:absolute;top:-150px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(185,115,64,.12) 0%,transparent 70%);pointer-events:none}
+    #menu::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(212,160,90,.08) 0%,transparent 70%);pointer-events:none}
+    .mh{text-align:center;margin-bottom:52px}
+    .mh .dh{color:var(--crm);font-size:clamp(2.4rem,4vw,3.8rem)}
+    .mtbs{display:flex;justify-content:center;gap:0;margin-bottom:48px;background:rgba(246,237,216,.06);border-radius:10px;padding:6px;width:fit-content;margin-inline:auto;flex-wrap:wrap}
+    .tb{padding:10px 28px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,237,216,.45);border-radius:6px;cursor:pointer;transition:all .3s;border:none;background:none}
+    .tb.ac{background:var(--car);color:var(--crm)}
+    .tb:hover:not(.ac){color:var(--gld)}
+    .mp{display:none}.mp.ac{display:block}
+    .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+
+    /* Menu card with image thumbnail */
+    .mc{background:rgba(246,237,216,.05);border:1px solid rgba(246,237,216,.1);border-radius:14px;overflow:hidden;transition:all .4s var(--eoe);cursor:default;display:flex;flex-direction:column}
+    .mc:hover{background:rgba(246,237,216,.1);border-color:rgba(212,160,90,.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    .mc-img{height:180px;overflow:hidden;position:relative;flex-shrink:0}
+    .mc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--eoe),filter .4s;filter:brightness(.85) saturate(1.1)}
+    .mc:hover .mc-img img{transform:scale(1.06);filter:brightness(.95) saturate(1.2)}
+    .mc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(26,14,8,.45))}
+    .mc-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+    .mc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+    .mc-name{font-family:var(--fd);font-size:1.3rem;font-weight:400;color:var(--crm);line-height:1.2}
+    .mc-price{font-family:var(--fd);font-size:1.2rem;font-weight:300;color:var(--gld);flex-shrink:0;margin-left:8px}
+    .mc-desc{font-size:.8rem;font-weight:300;color:rgba(246,237,216,.5);line-height:1.7;margin-bottom:14px;flex:1}
+    .mc-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .mc-tag{font-size:.58rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid rgba(185,115,64,.35);color:var(--gld)}
+
+    /* ═══════════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════════ */
+    #testi{background:var(--ivo)}
+    .tth{text-align:center;margin-bottom:60px}
+    .tth .dh{font-size:clamp(2.2rem,3.5vw,3.2rem)}
+    .ttw{overflow:hidden}
+    .ttt{display:flex;gap:24px;transition:transform .6s var(--eio)}
+    .ttc{min-width:calc(33.333% - 16px);background:var(--crm);border-radius:14px;padding:36px 32px;flex-shrink:0;position:relative;transition:box-shadow .3s}
+    .ttc:hover{box-shadow:0 16px 60px rgba(26,14,8,.1)}
+    .ttqm{font-family:var(--fd);font-size:5rem;line-height:.6;color:var(--gld);opacity:.3;margin-bottom:18px}
+    .tttx{font-family:var(--fa);font-style:italic;font-size:1rem;color:var(--chr);line-height:1.82;margin-bottom:28px}
+    .tta{display:flex;align-items:center;gap:14px}
+    .ttav{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--gld);flex-shrink:0}
+    .ttn{font-size:.82rem;font-weight:500;color:var(--esp)}
+    .ttr{font-size:.7rem;color:var(--mut);margin-top:2px}
+    .tts{color:var(--gld);font-size:.85rem;margin-bottom:6px;letter-spacing:2px}
+    .tcs{display:flex;justify-content:center;gap:12px;margin-top:44px}
+    .tcb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--brd);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--esp);transition:all .3s;font-size:1rem}
+    .tcb:hover{background:var(--esp);color:var(--crm);border-color:var(--esp)}
+    .tcd{display:flex;align-items:center;gap:8px}
+    .tcdot{width:6px;height:6px;border-radius:50%;background:var(--brd);transition:all .3s;cursor:pointer;border:none}
+    .tcdot.ac{background:var(--car);width:22px;border-radius:99px}
+
+    /* ═══════════════════════════════════════════════════
+       INSTAGRAM GRID SECTION
+    ═══════════════════════════════════════════════════ */
+    #insta{background:var(--crm);padding-block:clamp(48px,7vw,80px)}
+    .ih{text-align:center;margin-bottom:44px}
+    .ih .dh{font-size:clamp(1.9rem,3vw,2.8rem)}
+    .ih p{font-size:.88rem;font-weight:300;color:var(--mut);margin-top:10px}
+    .ih a{color:var(--car)}
+    .ig{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .ii{aspect-ratio:1;overflow:hidden;border-radius:6px;position:relative;cursor:pointer}
+    .ii img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--eoe),filter .4s;filter:brightness(.88) saturate(1.1)}
+    .ii:hover img{transform:scale(1.08);filter:brightness(1) saturate(1.2)}
+    .ii-ov{position:absolute;inset:0;background:rgba(26,14,8,.55);opacity:0;transition:opacity .35s;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+    .ii:hover .ii-ov{opacity:1}
+    .ii-ov span{font-size:1.5rem}
+    .ii-ov small{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,237,216,.7)}
+
+    /* ═══════════════════════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════════════════════ */
+    #cta{background:var(--mah);position:relative;overflow:hidden;padding-block:clamp(64px,9vw,112px)}
+    #cta .cbg{position:absolute;inset:0}
+    #cta .cbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.22) saturate(1.1)}
+    #cta .cbg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(59,26,14,.92) 0%,rgba(59,26,14,.7) 100%)}
+    .ci{position:relative;z-index:2;text-align:center}
+    .ci .eyebrow{justify-content:center;color:var(--gld)}.ci .eyebrow::before{background:var(--gld)}
+    .ch{font-family:var(--fd);font-size:clamp(2.6rem,5vw,5rem);font-weight:300;color:var(--crm);line-height:1.06;letter-spacing:-.02em;margin-bottom:20px}
+    .ch em{font-style:italic;color:var(--gld)}
+    .csub{font-size:.95rem;font-weight:300;color:rgba(246,237,216,.58);max-width:480px;margin-inline:auto;line-height:1.8;margin-bottom:44px}
+    .cr{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    /* ═══════════════════════════════════════════════════
+       GALLERY  – masonry with better images
+    ═══════════════════════════════════════════════════ */
+    #gal{background:var(--ivo)}
+    .gh{text-align:center;margin-bottom:56px}
+    .gh .dh{font-size:clamp(2.2rem,3.5vw,3.2rem)}
+    .gm{columns:3;column-gap:18px}
+    .gi{break-inside:avoid;margin-bottom:18px;border-radius:12px;overflow:hidden;position:relative;cursor:zoom-in;display:block}
+    .gi img{width:100%;height:auto;display:block;transition:transform .6s var(--eoe),filter .5s;filter:brightness(.88) saturate(1.1)}
+    .gi:hover img{transform:scale(1.05);filter:brightness(1) saturate(1.2)}
+    .giv{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,14,8,.7) 0%,transparent 50%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:20px}
+    .gi:hover .giv{opacity:1}
+    .gic{font-family:var(--fd);font-style:italic;font-size:1.05rem;color:var(--crm)}
+    /* Lightbox */
+    #lb{position:fixed;inset:0;background:rgba(26,14,8,.96);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;padding:24px;backdrop-filter:blur(12px)}
+    #lb.op{opacity:1;pointer-events:all}
+    #lb img{max-height:90vh;max-width:90vw;border-radius:10px;box-shadow:0 32px 100px rgba(0,0,0,.6);transform:scale(.94);transition:transform .4s var(--eoe)}
+    #lb.op img{transform:scale(1)}
+    #lbc{position:absolute;top:28px;right:36px;font-size:2.2rem;color:var(--crm);cursor:pointer;background:none;border:none;opacity:.6;transition:opacity .2s;line-height:1}
+    #lbc:hover{opacity:1}
+
+    /* ═══════════════════════════════════════════════════
+       RESERVATION
+    ═══════════════════════════════════════════════════ */
+    #res{background:var(--esp);position:relative;overflow:hidden}
+    #res::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23B97340' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+    .rg{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+    .ri{padding-top:8px}
+    .rh{font-family:var(--fd);font-size:clamp(2.2rem,3.5vw,3.4rem);font-weight:300;color:var(--crm);line-height:1.08;margin-bottom:20px}
+    .rh em{font-style:italic;color:var(--gld)}
+    .rs{font-size:.9rem;font-weight:300;color:rgba(246,237,216,.52);line-height:1.82;margin-bottom:40px}
+    .rps{display:flex;flex-direction:column;gap:22px}
+    .rp{display:flex;align-items:center;gap:16px}
+    .rpi{width:46px;height:46px;border-radius:12px;background:rgba(185,115,64,.14);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .rpt{font-size:.84rem;font-weight:500;color:var(--crm)}
+    .rps2{font-size:.74rem;color:rgba(246,237,216,.42);margin-top:4px}
+    .rfc{background:rgba(246,237,216,.05);border:1px solid rgba(246,237,216,.1);border-radius:18px;padding:44px 40px}
+    .fr{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+    .fg2{display:flex;flex-direction:column;gap:8px}
+    .fg2.fu{grid-column:1/-1}
+    .fl{font-size:.64rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,237,216,.5)}
+    .fc2{background:rgba(246,237,216,.06);border:1px solid rgba(246,237,216,.12);border-radius:7px;padding:13px 16px;font-size:.88rem;font-weight:300;color:var(--crm);outline:none;transition:border-color .3s,background .3s;width:100%}
+    .fc2::placeholder{color:rgba(246,237,216,.22)}
+    .fc2:focus{border-color:var(--car);background:rgba(185,115,64,.08)}
+    .fc2 option{background:var(--esp)}
+    textarea.fc2{resize:vertical;min-height:110px}
+    .fsub{width:100%;margin-top:12px;justify-content:center;padding:16px;font-size:.78rem}
+    .fsc{display:none;text-align:center;padding:32px}
+    .fsc .fsi{font-size:3rem;margin-bottom:16px}
+    .fsc p{font-family:var(--fd);font-size:1.5rem;color:var(--crm);font-weight:300;margin-bottom:10px}
+    .fsc small{color:rgba(246,237,216,.5);font-size:.83rem}
+
+    /* ═══════════════════════════════════════════════════
+       HOURS STRIP
+    ═══════════════════════════════════════════════════ */
+    .hs{background:var(--crm);padding-block:40px;border-top:1px solid var(--brd)}
+    .hsg{display:flex;justify-content:center;flex-wrap:wrap}
+    .hi{display:flex;flex-direction:column;align-items:center;padding-inline:36px;border-right:1px solid var(--brd);gap:6px}
+    .hi:last-child{border-right:none}
+    .hd{font-size:.64rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--car)}
+    .ht{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--esp)}
+
+    /* ═══════════════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════════════ */
+    #con{background:var(--ivo)}
+    .cog{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
+    .coi{padding-top:8px}
+    .coh{font-size:clamp(2.2rem,3.5vw,3rem);margin-bottom:24px}
+    .cos{font-size:.9rem;font-weight:300;color:var(--mut);line-height:1.82;margin-bottom:40px}
+    .cods{display:flex;flex-direction:column;gap:28px}
+    .cdi{display:flex;align-items:flex-start;gap:16px}
+    .cdic{width:44px;height:44px;background:rgba(185,115,64,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .cdl{font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--car);margin-bottom:4px}
+    .cdv{font-size:.88rem;color:var(--chr);line-height:1.65}
+    .cdv a{color:var(--car)}
+    .cofc{background:var(--crm);border-radius:18px;padding:44px 40px;box-shadow:0 8px 48px rgba(26,14,8,.07)}
+    .cofh{font-family:var(--fd);font-size:1.65rem;font-weight:400;color:var(--esp);margin-bottom:28px}
+    .cof .fc2{background:var(--ivo);border-color:var(--brd);color:var(--chr)}
+    .cof .fc2::placeholder{color:var(--mut);opacity:.55}
+    .cof .fc2:focus{border-color:var(--car);background:white}
+    .cof .fl{color:var(--mut)}
+    .mw{margin-top:28px;border-radius:14px;overflow:hidden;height:380px;border:1px solid var(--brd)}
+    .mw iframe{width:100%;height:100%;border:0}
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    #ft{background:var(--esp);padding-top:clamp(48px,7vw,80px);padding-bottom:32px;position:relative;overflow:hidden}
+    #ft::before{content:'';position:absolute;bottom:0;right:0;width:500px;height:500px;background:radial-gradient(circle,rgba(185,115,64,.07) 0%,transparent 65%);pointer-events:none}
+    .ftg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;border-bottom:1px solid rgba(246,237,216,.1);margin-bottom:36px}
+    .ftl{font-family:var(--fd);font-size:2rem;font-weight:300;color:var(--crm);letter-spacing:-.01em}
+    .ftl em{font-style:italic;color:var(--gld)}
+    .ftt{font-size:.82rem;font-weight:300;color:rgba(246,237,216,.42);line-height:1.82;margin-top:14px;margin-bottom:28px}
+    .sl{display:flex;gap:10px}
+    .slk{width:38px;height:38px;border-radius:50%;border:1px solid rgba(246,237,216,.15);display:flex;align-items:center;justify-content:center;font-size:.88rem;color:rgba(246,237,216,.55);transition:all .3s}
+    .slk:hover{background:var(--car);border-color:var(--car);color:var(--crm);transform:translateY(-3px)}
+    .ftc h4{font-size:.64rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gld);margin-bottom:20px}
+    .ftls{display:flex;flex-direction:column;gap:12px}
+    .ftls a{font-size:.83rem;font-weight:300;color:rgba(246,237,216,.48);transition:color .25s}
+    .ftls a:hover{color:var(--gld)}
+    .ftb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .ftbc{font-size:.73rem;color:rgba(246,237,216,.28)}
+    .ftbc a{color:var(--car)}
+    .ftbp{display:flex;gap:24px}
+    .ftbp a{font-size:.73rem;color:rgba(246,237,216,.28);transition:color .2s}
+    .ftbp a:hover{color:rgba(246,237,216,.65)}
+
+    /* ═══════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════ */
+    @media(max-width:1200px){.spec-dishes{display:none}}
+    @media(max-width:1024px){
+      .fg{grid-template-columns:repeat(2,1fr)}
+      .ag{grid-template-columns:1fr;gap:48px}
+      .ai-wrap{height:380px}
+      .ai-third{display:none}
+      .ttt .ttc{min-width:calc(50% - 12px)}
+      .rg{grid-template-columns:1fr;gap:48px}
+      .cog{grid-template-columns:1fr;gap:48px}
+      .ftg{grid-template-columns:1fr 1fr;gap:36px}
+      .gm{columns:2}
+      .ig{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:768px){
+      :root{--nav:64px}
+      .nls,.nav-cta{display:none!important}
+      .hbg{display:flex}
+      #hero{grid-template-columns:1fr;min-height:100svh}
+      .hr{display:none}
+      .hl{padding-inline:24px}
+      .hst{gap:22px}
+      .fg{grid-template-columns:1fr}
+      #spec{height:auto;padding:80px 0}
+      .ttt .ttc{min-width:85vw}
+      .ttt{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+      .ttc{scroll-snap-align:start}
+      .rfc{padding:28px 20px}
+      .fr{grid-template-columns:1fr}
+      .fg2.fu{grid-column:auto}
+      .cofc{padding:28px 20px}
+      .ftg{grid-template-columns:1fr}
+      .gm{columns:1}
+      .hsg{flex-direction:column;align-items:center}
+      .hi{border-right:none;border-bottom:1px solid var(--brd);padding-block:14px;width:100%}
+      .hi:last-child{border-bottom:none}
+      .afs{grid-template-columns:1fr}
+      .ig{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="ni">
+      <a href="#hero" class="nl" aria-label="Umber & Bloom Home">
+        <span class="lm">Umber &amp; Bloom</span>
+        <span class="ls">Artisan Café · Est. 2012</span>
+      </a>
+      <ul class="nls" role="list">
+        <li><a href="#hero" class="ac">Home</a></li>
+        <li><a href="#ab">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gal">Gallery</a></li>
+        <li><a href="#con">Contact</a></li>
+      </ul>
+      <a href="#res" class="btn btn-dark" style="padding:11px 24px;font-size:.7rem">Reserve a Table</a>
+      <button class="hbg" id="hbtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mm" id="mob" role="dialog" aria-modal="true">
+  <a href="#hero" class="ml">Home</a>
+  <a href="#ab" class="ml">About</a>
+  <a href="#menu" class="ml">Menu</a>
+  <a href="#gal" class="ml">Gallery</a>
+  <a href="#res" class="ml">Reserve</a>
+  <a href="#con" class="ml">Contact</a>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+
+  <div class="hl">
+    <div class="hbdg"><span class="bdot"></span><span>Now Open · Daily from 7 AM</span></div>
+
+    <h1 class="hh1">
+      Experience<br>
+      <em>the Perfect</em><br>
+      <span class="la">Brew.</span>
+    </h1>
+
+    <p class="hsu">Handcrafted specialty coffee, artisan pastries, and a warm atmosphere — curated with one belief: every cup deserves to be extraordinary.</p>
+
+    <div class="hcr">
+      <a href="#menu" class="btn btn-gld">
+        Explore Menu
+        <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#res" class="btn btn-ol" style="color:var(--crm);border-color:rgba(246,237,216,.32)">Reserve a Table</a>
+    </div>
+
+    <div class="hst">
+      <div><div class="hsn">12+</div><div class="hsl">Years of Craft</div></div>
+      <div><div class="hsn">48</div><div class="hsl">Menu Items</div></div>
+      <div><div class="hsn">4.9★</div><div class="hsl">Avg Rating</div></div>
+    </div>
+  </div>
+
+  <!-- Hero right — stunning coffee pour -->
+  <div class="hr" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1400&q=85&auto=format&fit=crop"
+      alt="Barista crafting artisan coffee"
+      loading="eager"/>
+
+    <!-- Floating card 1 – guest count -->
+    <div class="hfc">
+      <div class="hfi">☕</div>
+      <div>
+        <div class="hfn">247</div>
+        <div class="hflab">Guests served today</div>
+      </div>
+    </div>
+
+    <!-- Floating card 2 – award -->
+    <div class="hfc hfc2">
+      <div class="hfi">🏆</div>
+      <div>
+        <div class="hfn" style="font-size:1rem;margin-top:3px">Best Café</div>
+        <div class="hflab">City Food Awards 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-h" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="sc-l"></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════════ -->
+<div class="mqs" aria-hidden="true">
+  <div class="mqt">
+    <span>Single Origin Coffee</span><span class="dt">✦</span>
+    <span>Handcrafted Pastries</span><span class="dt">✦</span>
+    <span>Artisan Brews</span><span class="dt">✦</span>
+    <span>Cold Press Juices</span><span class="dt">✦</span>
+    <span>Seasonal Specials</span><span class="dt">✦</span>
+    <span>Free Wi-Fi</span><span class="dt">✦</span>
+    <span>Private Events</span><span class="dt">✦</span>
+    <span>Loyalty Rewards</span><span class="dt">✦</span>
+    <span>Vegan Options</span><span class="dt">✦</span>
+    <span>Pet Friendly</span><span class="dt">✦</span>
+    <!-- duplicate -->
+    <span>Single Origin Coffee</span><span class="dt">✦</span>
+    <span>Handcrafted Pastries</span><span class="dt">✦</span>
+    <span>Artisan Brews</span><span class="dt">✦</span>
+    <span>Cold Press Juices</span><span class="dt">✦</span>
+    <span>Seasonal Specials</span><span class="dt">✦</span>
+    <span>Free Wi-Fi</span><span class="dt">✦</span>
+    <span>Private Events</span><span class="dt">✦</span>
+    <span>Loyalty Rewards</span><span class="dt">✦</span>
+    <span>Vegan Options</span><span class="dt">✦</span>
+    <span>Pet Friendly</span><span class="dt">✦</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     FEATURED ITEMS
+════════════════════════════════════════════ -->
+<section id="feat" class="section">
+  <div class="container">
+    <div class="fh">
+      <div>
+        <div class="eyebrow rv">Today's Picks</div>
+        <h2 class="dh rv d1" style="font-size:clamp(2.4rem,4vw,3.6rem)">Crafted with <em>Passion</em></h2>
+      </div>
+      <a href="#menu" class="btn btn-ol rv d2">
+        View Full Menu
+        <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="fg">
+      <!-- Card 1 – Espresso -->
+      <article class="fc rv">
+        <div class="fci">
+          <img src="https://images.unsplash.com/photo-1568624586114-abb2e657a3e2?w=800&q=85&auto=format&fit=crop&crop=center" alt="Golden Espresso" loading="lazy"/>
+          <span class="fct">Signature</span>
+        </div>
+        <div class="fcb">
+          <div class="fcn">The Golden Espresso</div>
+          <p class="fcd">Double-shot Ethiopian Yirgacheffe, pulled slow with a golden crema that melts into velvety warmth.</p>
+          <div class="fcf"><span class="fcp">₹ 280</span><button class="fco">Order Now</button></div>
+        </div>
+      </article>
+
+      <!-- Card 2 – Croissant -->
+      <article class="fc rv d1">
+        <div class="fci">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=85&auto=format&fit=crop&crop=center" alt="Almond Croissant" loading="lazy"/>
+          <span class="fct">Best Seller</span>
+        </div>
+        <div class="fcb">
+          <div class="fcn">Almond Croissant</div>
+          <p class="fcd">Laminated butter pastry, filled with frangipane cream, toasted almonds, dusted with powdered sugar.</p>
+          <div class="fcf"><span class="fcp">₹ 195</span><button class="fco">Order Now</button></div>
+        </div>
+      </article>
+
+      <!-- Card 3 – Matcha -->
+      <article class="fc rv d2">
+        <div class="fci">
+          <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=800&q=85&auto=format&fit=crop&crop=center" alt="Ceremonial Matcha" loading="lazy"/>
+          <span class="fct">New</span>
+        </div>
+        <div class="fcb">
+          <div class="fcn">Ceremonial Matcha</div>
+          <p class="fcd">Stone-ground ceremonial grade matcha, whisked with oat milk foam and a honey drizzle.</p>
+          <div class="fcf"><span class="fcp">₹ 320</span><button class="fco">Order Now</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SPECIALS BANNER
+════════════════════════════════════════════ -->
+<section id="spec" class="grain">
+  <div class="sbg">
+    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1800&q=80&auto=format&fit=crop" alt="Café interior ambience" loading="lazy"/>
+  </div>
+
+  <div class="container" style="position:relative;z-index:2;width:100%">
+    <div class="sc-inner">
+      <div class="eyebrow rv">Chef's Special</div>
+      <h2 class="spec-h rv d1">This <em>season's</em><br>finest offerings</h2>
+      <p class="spec-p rv d2">Our chef updates the specials menu every fortnight with the best seasonal produce sourced locally. Try something new today.</p>
+      <div class="rv d3">
+        <a href="#menu" class="btn btn-gld">
+          See Seasonal Menu
+          <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating dish stack (hidden on mobile) -->
+  <div class="spec-dishes">
+    <div class="sd">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80&auto=format&fit=crop" alt="Dessert special" loading="lazy"/>
+    </div>
+    <div class="sd">
+      <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&q=80&auto=format&fit=crop" alt="Brunch special" loading="lazy"/>
+    </div>
+    <div class="sd">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80&auto=format&fit=crop" alt="Savoury special" loading="lazy"/>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="ab" class="section">
+  <div class="container">
+    <div class="ag">
+
+      <!-- Image cluster -->
+      <div class="ai-wrap rv">
+        <img class="ai-main"
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=85&auto=format&fit=crop&crop=center"
+          alt="Umber & Bloom interior" loading="lazy"/>
+        <img class="ai-sec"
+          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80&auto=format&fit=crop&crop=center"
+          alt="Barista at work" loading="lazy"/>
+        <img class="ai-third"
+          src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80&auto=format&fit=crop&crop=center"
+          alt="Espresso cup" loading="lazy"/>
+        <div class="ai-badge"><span>12</span><span>Years</span></div>
+      </div>
+
+      <!-- Content -->
+      <div class="ac2">
+        <div class="eyebrow rv">Our Story</div>
+        <h2 class="dh ah rv d1">More than a café —<br><em>a state of mind</em></h2>
+        <p class="ap rv d2">Born in 2012 from a single dream: that every morning deserves something beautiful. Umber & Bloom began as a small corner roastery in the old quarter, sourcing beans directly from family farms across India, Ethiopia, and Colombia.</p>
+        <blockquote class="aq rv d2">"We don't just serve coffee. We serve the moment — the pause between the rush of life."<br><small style="opacity:.7">— Rohan Mehra, Founder</small></blockquote>
+        <div class="afs rv d3">
+          <div class="afi"><div class="afic">🌱</div><div><div class="afil">Ethically Sourced</div><div class="afis">Direct-trade beans, farmer partnerships</div></div></div>
+          <div class="afi"><div class="afic">🎨</div><div><div class="afil">Artisan Crafted</div><div class="afis">Every drink & pastry — handmade</div></div></div>
+          <div class="afi"><div class="afic">🏆</div><div><div class="afil">Award Winning</div><div class="afis">Best Café, City Food Awards 2024</div></div></div>
+          <div class="afi"><div class="afic">♻️</div><div><div class="afil">Sustainable</div><div class="afis">Zero-waste kitchen, compostable packaging</div></div></div>
+        </div>
+        <div class="rv d3">
+          <a href="#con" class="btn btn-dark">
+            Get in Touch
+            <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════ -->
+<section id="menu" class="section">
+  <div class="container">
+    <div class="mh">
+      <div class="eyebrow rv" style="justify-content:center;color:var(--gld)">What We Offer</div>
+      <h2 class="dh rv d1" style="color:var(--crm);font-size:clamp(2.4rem,4vw,3.8rem)">Our <em>Menu</em></h2>
+      <p class="rv d2" style="color:rgba(246,237,216,.48);font-weight:300;max-width:460px;margin:16px auto 0;line-height:1.78;font-size:.88rem">Everything prepared fresh daily · Prices inclusive of taxes</p>
+    </div>
+
+    <div class="mtbs rv">
+      <button class="tb ac" data-tab="coffee">☕ Coffee</button>
+      <button class="tb" data-tab="bev">🥤 Beverages</button>
+      <button class="tb" data-tab="des">🍰 Desserts</button>
+      <button class="tb" data-tab="sna">🥐 Snacks</button>
+    </div>
+
+    <!-- COFFEE -->
+    <div class="mp ac" id="tab-coffee">
+      <div class="mg">
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1568624586114-abb2e657a3e2?w=600&q=80&auto=format&fit=crop" alt="Espresso" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Espresso</span><span class="mc-price">₹ 180</span></div><p class="mc-desc">Classic single or double, sourced from single-origin Ethiopian Yirgacheffe with a rich, syrupy body.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Single Origin</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80&auto=format&fit=crop" alt="Flat White" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Flat White</span><span class="mc-price">₹ 260</span></div><p class="mc-desc">Velvety microfoam poured over a double ristretto. Silky, bold, and unabashedly smooth.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Signature</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80&auto=format&fit=crop" alt="Cortado" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Cortado</span><span class="mc-price">₹ 240</span></div><p class="mc-desc">Equal parts espresso and warm milk, cutting through bitterness to reveal natural sweetness.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Low Acid</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=600&q=80&auto=format&fit=crop" alt="Pour Over" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Pour Over</span><span class="mc-price">₹ 320</span></div><p class="mc-desc">Precision hand-poured brewing with your choice of Colombian Huila or Ethiopian Sidama beans.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Specialty</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80&auto=format&fit=crop" alt="Cold Brew" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Cold Brew</span><span class="mc-price">₹ 290</span></div><p class="mc-desc">18-hour steeped Brazilian beans. Smooth, chocolatey, and dangerously refreshing over handcrafted ice.</p><div class="mc-tags"><span class="mc-tag">Cold</span><span class="mc-tag">Low Acidity</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1572286258217-215cf8e9e35b?w=600&q=80&auto=format&fit=crop" alt="Caramel Latte" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Caramel Sea Salt Latte</span><span class="mc-price">₹ 300</span></div><p class="mc-desc">House-made caramel swirled into creamy whole-milk latte, finished with fleur de sel flakes.</p><div class="mc-tags"><span class="mc-tag">Hot/Cold</span><span class="mc-tag">Best Seller</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- BEVERAGES -->
+    <div class="mp" id="tab-bev">
+      <div class="mg">
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&q=80&auto=format&fit=crop" alt="Matcha Latte" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Ceremonial Matcha</span><span class="mc-price">₹ 320</span></div><p class="mc-desc">Grade-A Japanese matcha whisked with oat milk and raw honey. Earthy, vibrant, grounding.</p><div class="mc-tags"><span class="mc-tag">Hot/Iced</span><span class="mc-tag">Vegan Option</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&q=80&auto=format&fit=crop" alt="Turmeric Latte" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Golden Turmeric Latte</span><span class="mc-price">₹ 280</span></div><p class="mc-desc">Spiced turmeric blend with ashwagandha, cinnamon, black pepper, and steamed almond milk.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Wellness</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80&auto=format&fit=crop" alt="Hibiscus Fizz" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Hibiscus Fizz</span><span class="mc-price">₹ 240</span></div><p class="mc-desc">Hibiscus concentrate, fresh lime, cane sugar syrup, sparkling water, and fresh mint leaves.</p><div class="mc-tags"><span class="mc-tag">Cold</span><span class="mc-tag">Refreshing</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80&auto=format&fit=crop" alt="Mango Lassi" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Mango Lassi</span><span class="mc-price">₹ 220</span></div><p class="mc-desc">Alphonso mango purée blended with full-fat yoghurt, cardamom, and a pinch of saffron.</p><div class="mc-tags"><span class="mc-tag">Cold</span><span class="mc-tag">Seasonal</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80&auto=format&fit=crop" alt="Chamomile Tea" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Chamomile Tea</span><span class="mc-price">₹ 200</span></div><p class="mc-desc">Whole dried chamomile flowers steeped at 85°C, served with raw honey and a lemon wedge.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Calming</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=600&q=80&auto=format&fit=crop" alt="Cold Press Juice" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Cold Press Green</span><span class="mc-price">₹ 260</span></div><p class="mc-desc">Spinach, cucumber, green apple, ginger, and lemon — cold-pressed for pure vitality in a glass.</p><div class="mc-tags"><span class="mc-tag">Cold</span><span class="mc-tag">Detox</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="mp" id="tab-des">
+      <div class="mg">
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80&auto=format&fit=crop" alt="Tiramisu" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Tiramisu</span><span class="mc-price">₹ 340</span></div><p class="mc-desc">Classic Italian layers — mascarpone, espresso-soaked savoiardi, and a generous dark cocoa dusting.</p><div class="mc-tags"><span class="mc-tag">Contains Gluten</span><span class="mc-tag">Chef's Pick</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80&auto=format&fit=crop" alt="Chocolate Tart" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Dark Choc Tart</span><span class="mc-price">₹ 295</span></div><p class="mc-desc">72% Valrhona ganache in a buttered shortcrust, topped with fleur de sel and edible gold leaf.</p><div class="mc-tags"><span class="mc-tag">Signature</span><span class="mc-tag">Rich</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&q=80&auto=format&fit=crop" alt="Basque Cheesecake" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Basque Cheesecake</span><span class="mc-price">₹ 310</span></div><p class="mc-desc">Perfectly caramelized burnt crust concealing a silky, custardy interior that melts on contact.</p><div class="mc-tags"><span class="mc-tag">Best Seller</span><span class="mc-tag">Creamy</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=80&auto=format&fit=crop" alt="Panna Cotta" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Mango Panna Cotta</span><span class="mc-price">₹ 265</span></div><p class="mc-desc">Silky set cream with fresh Alphonso mango coulis and crystallized basil seeds on top.</p><div class="mc-tags"><span class="mc-tag">Seasonal</span><span class="mc-tag">Light</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=80&auto=format&fit=crop" alt="Financier" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Almond Financier</span><span class="mc-price">₹ 185</span></div><p class="mc-desc">French almond brown butter cakes, moist and nutty, with a hidden raspberry jam centre.</p><div class="mc-tags"><span class="mc-tag">Petite</span><span class="mc-tag">French</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=600&q=80&auto=format&fit=crop" alt="Affogato" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Affogato</span><span class="mc-price">₹ 295</span></div><p class="mc-desc">Two scoops of vanilla bean gelato drowned in a hot double-shot espresso. Pure Italian theatre.</p><div class="mc-tags"><span class="mc-tag">Coffee + Dessert</span><span class="mc-tag">Signature</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="mp" id="tab-sna">
+      <div class="mg">
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80&auto=format&fit=crop" alt="Almond Croissant" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Almond Croissant</span><span class="mc-price">₹ 195</span></div><p class="mc-desc">Twice-baked laminated pastry filled with frangipane, topped with sliced almonds and powdered sugar.</p><div class="mc-tags"><span class="mc-tag">Baked</span><span class="mc-tag">Best Seller</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1603046891744-1f20193a8d45?w=600&q=80&auto=format&fit=crop" alt="Avocado Toast" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Avocado Toast</span><span class="mc-price">₹ 320</span></div><p class="mc-desc">Sourdough toast, smashed avocado, cherry tomatoes, microgreens, and everything bagel spice.</p><div class="mc-tags"><span class="mc-tag">Vegan</span><span class="mc-tag">Brunch</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=80&auto=format&fit=crop" alt="Cheese Focaccia" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Cheese Focaccia</span><span class="mc-price">₹ 270</span></div><p class="mc-desc">Rosemary-dimpled focaccia with gruyère and caramelised onions, served warm with herb oil.</p><div class="mc-tags"><span class="mc-tag">Vegetarian</span><span class="mc-tag">House-baked</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80&auto=format&fit=crop" alt="Eggs Benedict" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Eggs Benedict</span><span class="mc-price">₹ 380</span></div><p class="mc-desc">Poached eggs on toasted English muffin, slow-cured ham, house hollandaise and smoked paprika.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Brunch</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=80&auto=format&fit=crop" alt="Granola Bowl" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Granola Bowl</span><span class="mc-price">₹ 245</span></div><p class="mc-desc">House-toasted granola, Greek yoghurt, seasonal berries, chia seeds, and a drizzle of wildflower honey.</p><div class="mc-tags"><span class="mc-tag">Healthy</span><span class="mc-tag">Breakfast</span></div></div></div>
+
+        <div class="mc"><div class="mc-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&auto=format&fit=crop" alt="Croque Monsieur" loading="lazy"/></div><div class="mc-body"><div class="mc-top"><span class="mc-name">Croque Monsieur</span><span class="mc-price">₹ 340</span></div><p class="mc-desc">Béchamel-glazed ham and gruyère on thick-cut brioche, grilled to golden, bubbling perfection.</p><div class="mc-tags"><span class="mc-tag">Hot</span><span class="mc-tag">Classic</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section id="testi" class="section">
+  <div class="container">
+    <div class="tth">
+      <div class="eyebrow rv" style="justify-content:center">What Our Guests Say</div>
+      <h2 class="dh rv d1" style="font-size:clamp(2.2rem,3.5vw,3.2rem)">Stories of <em>every sip</em></h2>
+    </div>
+
+    <div class="ttw">
+      <div class="ttt" id="ttrk">
+        <div class="ttc">
+          <div class="ttqm">"</div>
+          <div class="tts">★★★★★</div>
+          <p class="tttx">Umber & Bloom is where I start every morning before work. The flat white is the best I've had outside Melbourne — and the almond croissant is pure, undeniable magic.</p>
+          <div class="tta">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&auto=format&fit=crop&crop=face" class="ttav" alt="Aryan S."/>
+            <div><div class="ttn">Aryan Sharma</div><div class="ttr">Product Designer, Bangalore</div></div>
+          </div>
+        </div>
+        <div class="ttc">
+          <div class="ttqm">"</div>
+          <div class="tts">★★★★★</div>
+          <p class="tttx">I've taken three clients here for meetings this month. Every single time, someone comments on the ambiance. Effortlessly beautiful — and the coffee seals every deal.</p>
+          <div class="tta">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop&crop=face" class="ttav" alt="Priya M."/>
+            <div><div class="ttn">Priya Menon</div><div class="ttr">Founder, Craft Studio Co.</div></div>
+          </div>
+        </div>
+        <div class="ttc">
+          <div class="ttqm">"</div>
+          <div class="tts">★★★★★</div>
+          <p class="tttx">The ceremonial matcha latte deserves its own Instagram page. What keeps me coming back is how the staff remember your name and order after just two visits. Rare and wonderful.</p>
+          <div class="tta">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&q=80&auto=format&fit=crop&crop=face" class="ttav" alt="Dev K."/>
+            <div><div class="ttn">Dev Krishnamurthy</div><div class="ttr">Architecture Student, CEPT</div></div>
+          </div>
+        </div>
+        <div class="ttc">
+          <div class="ttqm">"</div>
+          <div class="tts">★★★★★</div>
+          <p class="tttx">We hosted our startup team breakfast here and it was faultless. The team is warm, the food exceptional, and the bookable nook at the back is a hidden gem for small groups.</p>
+          <div class="tta">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80&auto=format&fit=crop&crop=face" class="ttav" alt="Nisha A."/>
+            <div><div class="ttn">Nisha Agarwal</div><div class="ttr">CEO, FinLeap Ventures</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcs">
+      <button class="tcb" id="tprev" aria-label="Previous">←</button>
+      <div class="tcd" id="tdots"></div>
+      <button class="tcb" id="tnext" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════ -->
+<section id="cta" class="grain">
+  <div class="cbg">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1800&q=75&auto=format&fit=crop" alt="Café atmosphere" loading="lazy"/>
+  </div>
+  <div class="container">
+    <div class="ci">
+      <div class="eyebrow rv" style="justify-content:center">Limited Seating Available</div>
+      <h2 class="ch rv d1">Claim your <em>table</em><br>before someone else does.</h2>
+      <p class="csub rv d2">Whether it's a solo work session, a date, or a team gathering — we have a space for you. Reserve in 30 seconds flat.</p>
+      <div class="cr rv d3">
+        <a href="#res" class="btn btn-gld">
+          Reserve a Table
+          <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="tel:+914023456789" class="btn btn-ol" style="color:var(--crm);border-color:rgba(246,237,216,.28)">📞 Call Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════ -->
+<section id="gal" class="section">
+  <div class="container">
+    <div class="gh">
+      <div class="eyebrow rv" style="justify-content:center">Visual Story</div>
+      <h2 class="dh rv d1" style="font-size:clamp(2.2rem,3.5vw,3.2rem)">Life at <em>Umber &amp; Bloom</em></h2>
+    </div>
+
+    <div class="gm">
+      <a class="gi rv" href="#" data-src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&q=75&auto=format&fit=crop" alt="Warm café interior" loading="lazy"/>
+        <div class="giv"><span class="gic">Morning light</span></div>
+      </a>
+      <a class="gi rv d1" href="#" data-src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=75&auto=format&fit=crop" alt="Latte art" loading="lazy"/>
+        <div class="giv"><span class="gic">Latte artistry</span></div>
+      </a>
+      <a class="gi rv" href="#" data-src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=75&auto=format&fit=crop" alt="Fresh croissants" loading="lazy"/>
+        <div class="giv"><span class="gic">Freshly baked</span></div>
+      </a>
+      <a class="gi rv d2" href="#" data-src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&q=75&auto=format&fit=crop" alt="Barista at work" loading="lazy"/>
+        <div class="giv"><span class="gic">Craft in motion</span></div>
+      </a>
+      <a class="gi rv d1" href="#" data-src="https://images.unsplash.com/photo-1568624586114-abb2e657a3e2?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1568624586114-abb2e657a3e2?w=700&q=75&auto=format&fit=crop" alt="Espresso close-up" loading="lazy"/>
+        <div class="giv"><span class="gic">Espresso ritual</span></div>
+      </a>
+      <a class="gi rv d3" href="#" data-src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=700&q=75&auto=format&fit=crop" alt="Café table setting" loading="lazy"/>
+        <div class="giv"><span class="gic">Your spot awaits</span></div>
+      </a>
+      <a class="gi rv" href="#" data-src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700&q=75&auto=format&fit=crop" alt="Matcha dessert" loading="lazy"/>
+        <div class="giv"><span class="gic">Matcha dreams</span></div>
+      </a>
+      <a class="gi rv d2" href="#" data-src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=700&q=75&auto=format&fit=crop" alt="Tiramisu" loading="lazy"/>
+        <div class="giv"><span class="gic">Tiramisu classic</span></div>
+      </a>
+      <a class="gi rv d1" href="#" data-src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400&q=90">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=75&auto=format&fit=crop" alt="Coffee beans" loading="lazy"/>
+        <div class="giv"><span class="gic">Single origin beans</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <button id="lbc" aria-label="Close lightbox">×</button>
+  <img src="" alt="Gallery image enlarged" id="lbimg"/>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     INSTAGRAM GRID
+════════════════════════════════════════════ -->
+<section id="insta">
+  <div class="container">
+    <div class="ih">
+      <div class="eyebrow rv" style="justify-content:center">Follow Our Story</div>
+      <h2 class="dh rv d1" style="font-size:clamp(1.9rem,3vw,2.8rem)">@umberandbloom on <em>Instagram</em></h2>
+      <p class="rv d2">Tag us in your photos for a chance to be featured · <a href="#">Follow us</a></p>
+    </div>
+
+    <div class="ig rv">
+      <div class="ii"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=75&auto=format&fit=crop" alt="Instagram 1" loading="lazy"/><div class="ii-ov"><span>♥</span><small>2.4k likes</small></div></div>
+      <div class="ii"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=75&auto=format&fit=crop" alt="Instagram 2" loading="lazy"/><div class="ii-ov"><span>♥</span><small>1.8k likes</small></div></div>
+      <div class="ii"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=75&auto=format&fit=crop" alt="Instagram 3" loading="lazy"/><div class="ii-ov"><span>♥</span><small>3.1k likes</small></div></div>
+      <div class="ii"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=75&auto=format&fit=crop" alt="Instagram 4" loading="lazy"/><div class="ii-ov"><span>♥</span><small>2.9k likes</small></div></div>
+      <div class="ii"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&q=75&auto=format&fit=crop" alt="Instagram 5" loading="lazy"/><div class="ii-ov"><span>♥</span><small>4.2k likes</small></div></div>
+      <div class="ii"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=75&auto=format&fit=crop" alt="Instagram 6" loading="lazy"/><div class="ii-ov"><span>♥</span><small>1.5k likes</small></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     RESERVATION
+════════════════════════════════════════════ -->
+<section id="res" class="section">
+  <div class="container">
+    <div class="rg">
+      <div class="ri">
+        <div class="eyebrow rv" style="color:var(--gld)">Book Your Spot</div>
+        <h2 class="rh rv d1">Reserve your<br><em>perfect moment</em></h2>
+        <p class="rs rv d2">We'd love to host you. Whether for two or twenty, tell us when you're coming and we'll take care of the rest.</p>
+        <div class="rps rv d3">
+          <div class="rp"><div class="rpi">📅</div><div><div class="rpt">Instant Confirmation</div><div class="rps2">Booking confirmed within minutes via SMS.</div></div></div>
+          <div class="rp"><div class="rpi">🎂</div><div><div class="rpt">Special Occasions</div><div class="rps2">Let us know — we'll prepare a surprise for you.</div></div></div>
+          <div class="rp"><div class="rpi">🔄</div><div><div class="rpt">Easy Cancellation</div><div class="rps2">Cancel or modify up to 2 hours before.</div></div></div>
+        </div>
+      </div>
+
+      <div class="rfc rv d2">
+        <div id="rfw">
+          <div class="fr">
+            <div class="fg2"><label class="fl" for="rn">Full Name</label><input class="fc2" id="rn" type="text" placeholder="Rohan Mehra"/></div>
+            <div class="fg2"><label class="fl" for="rp2">Phone Number</label><input class="fc2" id="rp2" type="tel" placeholder="+91 98765 43210"/></div>
+            <div class="fg2"><label class="fl" for="rd">Preferred Date</label><input class="fc2" id="rd" type="date"/></div>
+            <div class="fg2"><label class="fl" for="rt">Preferred Time</label>
+              <select class="fc2" id="rt"><option value="">Select time</option><option>07:00 AM – 09:00 AM</option><option>09:00 AM – 11:00 AM</option><option>11:00 AM – 01:00 PM</option><option>01:00 PM – 03:00 PM</option><option>03:00 PM – 05:00 PM</option><option>05:00 PM – 07:00 PM</option></select>
+            </div>
+            <div class="fg2"><label class="fl" for="rg2">Guests</label>
+              <select class="fc2" id="rg2"><option>1 Guest</option><option>2 Guests</option><option>3–4 Guests</option><option>5–6 Guests</option><option>7+ Guests</option></select>
+            </div>
+            <div class="fg2"><label class="fl" for="ro">Occasion</label>
+              <select class="fc2" id="ro"><option value="">No special occasion</option><option>Birthday</option><option>Anniversary</option><option>Business Meeting</option><option>Date</option></select>
+            </div>
+            <div class="fg2 fu"><label class="fl" for="rnotes">Special Requests</label><textarea class="fc2" id="rnotes" placeholder="Dietary needs, seating preference…"></textarea></div>
+          </div>
+          <button class="btn btn-gld fsub" id="rsub">
+            Confirm Reservation
+            <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="fsc" id="rsc">
+          <div class="fsi">✅</div>
+          <p>Reservation Confirmed!</p>
+          <small>We've sent a confirmation to your phone. We look forward to seeing you at Umber & Bloom.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     HOURS STRIP
+════════════════════════════════════════════ -->
+<div class="hs">
+  <div class="container">
+    <div class="hsg">
+      <div class="hi"><div class="hd">Mon – Fri</div><div class="ht">7 AM – 10 PM</div></div>
+      <div class="hi"><div class="hd">Saturday</div><div class="ht">8 AM – 11 PM</div></div>
+      <div class="hi"><div class="hd">Sunday</div><div class="ht">8 AM – 9 PM</div></div>
+      <div class="hi"><div class="hd">Public Holidays</div><div class="ht">9 AM – 8 PM</div></div>
+      <div class="hi"><div class="hd">Kitchen Closes</div><div class="ht">30 min before</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="con" class="section">
+  <div class="container">
+    <div class="cog">
+      <div class="coi">
+        <div class="eyebrow rv">Find Us</div>
+        <h2 class="dh coh rv d1">Come say <em>hello</em></h2>
+        <p class="cos rv d2">We're nestled in the cultural quarter — easy to find, harder to leave. Drop in, or reach out before you do.</p>
+        <div class="cods rv d3">
+          <div class="cdi"><div class="cdic">📍</div><div><div class="cdl">Address</div><div class="cdv">42, Jubilee Hills Road No. 10<br>Hyderabad, Telangana – 500033</div></div></div>
+          <div class="cdi"><div class="cdic">📞</div><div><div class="cdl">Phone</div><div class="cdv"><a href="tel:+914023456789">+91 40 2345 6789</a><br><a href="tel:+919876543210">+91 98765 43210</a> (WhatsApp)</div></div></div>
+          <div class="cdi"><div class="cdic">✉️</div><div><div class="cdl">Email</div><div class="cdv"><a href="mailto:hello@umberandbloom.com">hello@umberandbloom.com</a></div></div></div>
+          <div class="cdi"><div class="cdic">🌐</div><div><div class="cdl">Social</div><div class="cdv"><a href="#">@umberandbloom</a> on Instagram, Facebook & X</div></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="cofc rv d2">
+          <div class="cofh">Send us a message</div>
+          <form class="cof" id="cof" novalidate>
+            <div class="fr" style="margin-bottom:20px">
+              <div class="fg2"><label class="fl" for="cn">Your Name</label><input class="fc2" id="cn" type="text" placeholder="Priya Menon" required/></div>
+              <div class="fg2"><label class="fl" for="ce">Email Address</label><input class="fc2" id="ce" type="email" placeholder="priya@example.com" required/></div>
+              <div class="fg2 fu"><label class="fl" for="cs">Subject</label><input class="fc2" id="cs" type="text" placeholder="Private event enquiry…"/></div>
+              <div class="fg2 fu"><label class="fl" for="cm">Message</label><textarea class="fc2" id="cm" rows="5" placeholder="Tell us how we can help…" required></textarea></div>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center;padding:16px">
+              Send Message
+              <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="mw rv">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5!2d78.39!3d17.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI1JzQ4LjAiTiA3OMKwMjMnMjQuMCJF!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer id="ft">
+  <div class="container">
+    <div class="ftg">
+      <div>
+        <div class="ftl">Umber <em>&amp;</em> Bloom</div>
+        <p class="ftt">An artisan café rooted in the belief that every cup, every bite, and every moment deserves care. Specialty coffee and handcrafted food in Hyderabad since 2012.</p>
+        <div class="sl">
+          <a href="#" class="slk" aria-label="Instagram">📸</a>
+          <a href="#" class="slk" aria-label="Facebook">📘</a>
+          <a href="#" class="slk" aria-label="Twitter">🐦</a>
+          <a href="#" class="slk" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="ftc"><h4>Explore</h4><ul class="ftls"><li><a href="#hero">Home</a></li><li><a href="#ab">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#gal">Gallery</a></li><li><a href="#res">Reservations</a></li></ul></div>
+      <div class="ftc"><h4>Information</h4><ul class="ftls"><li><a href="#">Catering &amp; Events</a></li><li><a href="#">Loyalty Programme</a></li><li><a href="#">Gift Cards</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+      <div class="ftc"><h4>Contact</h4><ul class="ftls"><li><a href="tel:+914023456789">+91 40 2345 6789</a></li><li><a href="mailto:hello@umberandbloom.com">hello@umberandbloom.com</a></li><li><a href="#">42, Road No. 10, Jubilee Hills</a></li><li><a href="#">Hyderabad – 500033</a></li><li style="color:rgba(246,237,216,.28)">Mon–Sun · 7 AM – 11 PM</li></ul></div>
+    </div>
+    <div class="ftb">
+      <p class="ftbc">© 2025 Umber &amp; Bloom. All rights reserved. Made with ☕ in Hyderabad.</p>
+      <div class="ftbp"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Accessibility</a></div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  // ── Navbar scroll ─────────────────────────────
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('sc', window.scrollY > 40), {passive:true});
+
+  // ── Active nav link ───────────────────────────
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nls a');
+  const so = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('ac'));
+        const a = document.querySelector(`.nls a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('ac');
+      }
+    });
+  }, {threshold:.4});
+  secs.forEach(s => so.observe(s));
+
+  // ── Mobile menu ───────────────────────────────
+  const hbtn = document.getElementById('hbtn');
+  const mob  = document.getElementById('mob');
+  hbtn.addEventListener('click', () => {
+    const o = hbtn.classList.toggle('op');
+    mob.classList.toggle('op', o);
+    hbtn.setAttribute('aria-expanded', String(o));
+    document.body.style.overflow = o ? 'hidden' : '';
+  });
+  document.querySelectorAll('.ml').forEach(l => l.addEventListener('click', () => {
+    hbtn.classList.remove('op'); mob.classList.remove('op');
+    hbtn.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+  }));
+
+  // ── Scroll reveal ─────────────────────────────
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }});
+  }, {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+  // ── Menu tabs ─────────────────────────────────
+  document.querySelectorAll('.tb').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tb').forEach(b => b.classList.remove('ac'));
+      document.querySelectorAll('.mp').forEach(p => p.classList.remove('ac'));
+      btn.classList.add('ac');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('ac');
+    });
+  });
+
+  // ── Testimonial slider ────────────────────────
+  const trk = document.getElementById('ttrk');
+  const dotW = document.getElementById('tdots');
+  const cards = trk.querySelectorAll('.ttc');
+  let vc = window.innerWidth > 1024 ? 3 : window.innerWidth > 768 ? 2 : 1;
+  let cur = 0;
+  const tot = Math.ceil(cards.length / vc);
+
+  function buildDots() {
+    dotW.innerHTML='';
+    for (let i=0;i<tot;i++){
+      const d = document.createElement('button');
+      d.className='tcdot'+(i===cur?' ac':'');
+      d.setAttribute('aria-label',`Slide ${i+1}`);
+      d.addEventListener('click',()=>goTo(i));
+      dotW.appendChild(d);
+    }
+  }
+  function goTo(idx){
+    cur=(idx+tot)%tot;
+    const w = cards[0].offsetWidth+24;
+    trk.style.transform=`translateX(-${cur*vc*w}px)`;
+    dotW.querySelectorAll('.tcdot').forEach((d,i)=>d.classList.toggle('ac',i===cur));
+  }
+  document.getElementById('tprev').addEventListener('click',()=>goTo(cur-1));
+  document.getElementById('tnext').addEventListener('click',()=>goTo(cur+1));
+  buildDots();
+  let auto=setInterval(()=>goTo(cur+1),5200);
+  trk.addEventListener('mouseenter',()=>clearInterval(auto));
+  trk.addEventListener('mouseleave',()=>{auto=setInterval(()=>goTo(cur+1),5200)});
+  window.addEventListener('resize',()=>{
+    const nc=window.innerWidth>1024?3:window.innerWidth>768?2:1;
+    if(nc!==vc){vc=nc;cur=0;buildDots();goTo(0);}
+  });
+
+  // ── Lightbox ──────────────────────────────────
+  const lb=document.getElementById('lb');
+  const lbi=document.getElementById('lbimg');
+  document.querySelectorAll('.gi').forEach(item=>{
+    item.addEventListener('click',e=>{
+      e.preventDefault();
+      lbi.src=item.dataset.src;
+      lb.classList.add('op');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function closeLB(){ lb.classList.remove('op'); document.body.style.overflow=''; setTimeout(()=>lbi.src='',350); }
+  document.getElementById('lbc').addEventListener('click',closeLB);
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLB(); });
+
+  // ── Reservation form ──────────────────────────
+  document.getElementById('rsub').addEventListener('click',()=>{
+    const n=document.getElementById('rn').value.trim();
+    const d=document.getElementById('rd').value;
+    const t=document.getElementById('rt').value;
+    if(!n||!d||!t){
+      [document.getElementById('rn'),document.getElementById('rd'),document.getElementById('rt')].forEach(el=>{
+        if(!el.value.trim()){el.style.borderColor='#c94a2e';el.addEventListener('input',()=>el.style.borderColor='',{once:true});}
+      });
+      return;
+    }
+    document.getElementById('rfw').style.display='none';
+    document.getElementById('rsc').style.display='block';
+  });
+
+  // ── Contact form ──────────────────────────────
+  document.getElementById('cof').addEventListener('submit',e=>{
+    e.preventDefault();
+    const btn=e.target.querySelector('button[type="submit"]');
+    btn.innerHTML='✓ Message Sent!';
+    btn.style.background='var(--sge)';btn.style.color='white';btn.disabled=true;
+    e.target.reset();
+    setTimeout(()=>{ btn.innerHTML='Send Message <svg class="ai" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';btn.style.background='';btn.style.color='';btn.disabled=false;},4000);
+  });
+
+  // ── Order buttons micro-animation ────────────
+  document.querySelectorAll('.fco').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      this.textContent='✓ Added!';
+      setTimeout(()=>this.textContent='Order Now',2200);
+    });
+  });
+
+  // ── Set min date for reservation ──────────────
+  const rd=document.getElementById('rd');
+  if(rd) rd.min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
